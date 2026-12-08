@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers 정적 자산 배포 — 빌드 결과(build/)만 올린다. 서버 코드는 없다.
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build",
+    // 모르는 경로(/projects, /docs/... 새로고침)는 index.html 로 보내 React Router 가 처리한다
+    "not_found_handling": "single-page-application"
+  }
+}
