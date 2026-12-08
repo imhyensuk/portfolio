@@ -1,0 +1,308 @@
+[
+  {
+    "id": "01",
+    "title": "PMS",
+    "titleKo": "PMS",
+    "subtitle": "Software-Based Ultra-Low-Latency Wireless Personal Monitoring System",
+    "subtitleKo": "소프트웨어 기반 초저지연 무선 개인 모니터링 시스템",
+    "category": "Application",
+    "year": "2026",
+    "status": "In Progress",
+    "statusKo": "진행 중",
+    "featured": true,
+    "type": "application",
+    "description": "Replaces hardware in-ear monitor systems with software: a host receives 32 channels from a mixing console and streams a different stereo submix to each of N performers over Wi-Fi, who adjust their own mix from a smartphone. The single success criterion is end-to-end latency of 15ms or less (target 6–11ms).",
+    "descriptionKo": "하드웨어 IEM 시스템을 소프트웨어로 대체하는 프로젝트. 호스트가 음향 콘솔의 32채널 오디오를 받아 N명의 연주자에게 각자 다른 스테레오 서브믹스를 무선으로 송출하고, 연주자는 스마트폰에서 자기 믹스를 직접 조절합니다. 성공 기준은 End-to-End 지연 15ms 이하(목표 6~11ms) 하나입니다.",
+    "detail": "A shared Rust core (DSP, transport, jitter buffer, sessions) runs 100% of the real-time audio thread; Swift, Kotlin and TypeScript layers handle only UI and control, so ARC/GC/JNI never enter the audio callback. The host is a Tauri + React app for macOS/Windows; clients are native iOS (CoreAudio, XCFramework) and Android (AAudio via JNI) apps. Default transport is uncompressed PCM16 with optional Opus, with tiered packet sizes by performer count, drift correction and an OSC control schema defined in a normative protocol document. Measured so far: a DSP callback cost of p50 0.106ms (8% of the 1.333ms budget) and a 2.00ms Android low-latency burst. A same-moment control experiment isolated the bottleneck to the laptop's Wi-Fi radio (p99 136.8ms vs 11.9ms for a phone on the same AP), leading to a wired-host design. The computed latency budget is 8.02 / 8.87 / 14.12ms (good / typical / bad); true end-to-end latency has not yet been measured on hardware. 884 Rust tests.",
+    "detailKo": "공유 Rust 코어(DSP·전송·지터버퍼·세션)가 실시간 오디오 스레드를 100% 담당하고, Swift·Kotlin·TypeScript 계층은 UI와 제어만 맡아 ARC/GC/JNI가 오디오 콜백에 진입하지 않도록 설계했습니다. 호스트는 Tauri + React 기반 macOS/Windows 앱, 클라이언트는 네이티브 iOS(CoreAudio, XCFramework)와 Android(AAudio, JNI) 앱입니다. 전송은 무압축 PCM16 기본에 Opus 선택, 인원수별 Tier 패킷 크기, 드리프트 보정, OSC 제어 스키마를 규범 프로토콜 문서로 정의했습니다. 실측 결과 DSP 콜백 비용 p50 0.106ms(예산 1.333ms의 8%), Android 저지연 획득 2.00ms. 동시 대조 실험으로 병목이 랩톱 Wi-Fi 라디오임을 규명(같은 AP에서 맥 p99 136.8ms vs 폰 11.9ms)하여 유선 호스트 구조로 전환했습니다. 계산 지연 예산은 8.02 / 8.87 / 14.12ms(좋음/전형/나쁨)이며, 실기기 E2E 지연은 아직 실측 전입니다. Rust 테스트 884개.",
+    "tags": [
+      "Rust",
+      "Tauri",
+      "React",
+      "Swift",
+      "Kotlin",
+      "Real-time Audio",
+      "DSP",
+      "Networking"
+    ],
+    "github": null,
+    "demo": null,
+    "paper": null,
+    "screenshots": [
+      {
+        "src": "pms-console.jpg",
+        "caption": "Host console: channel strips, plugins, EQ and stereo image — browser preview with mock data (numbers are not measurements)",
+        "captionKo": "호스트 콘솔: 채널 스트립, 플러그인, EQ, 스테레오 이미지 — 가짜 데이터로 띄운 브라우저 미리보기 (수치는 측정값이 아님)"
+      },
+      {
+        "src": "pms-clients.jpg",
+        "caption": "Performers view: per-performer link quality and hearing exposure — browser preview with mock data (numbers are not measurements)",
+        "captionKo": "연주자 화면: 연주자별 링크 품질과 청력 노출량 — 가짜 데이터로 띄운 브라우저 미리보기 (수치는 측정값이 아님)"
+      },
+      {
+        "src": "pms-routing.jpg",
+        "caption": "Routing: which of the 32 interface inputs each channel listens to — browser preview with mock data (numbers are not measurements)",
+        "captionKo": "라우팅: 32개 입력 중 각 채널이 받는 소켓 — 가짜 데이터로 띄운 브라우저 미리보기 (수치는 측정값이 아님)"
+      },
+      {
+        "src": "pms-check.jpg",
+        "caption": "Preflight: what to fix before the band arrives — browser preview with mock data (numbers are not measurements)",
+        "captionKo": "사전 점검: 밴드가 오기 전에 고칠 것 — 가짜 데이터로 띄운 브라우저 미리보기 (수치는 측정값이 아님)"
+      },
+      {
+        "src": "pms-ios-mix.jpg",
+        "caption": "iOS performer app (simulator) connected to a synthetic-tone host — the latency badge reflects the simulator, not a device",
+        "captionKo": "iOS 연주자 앱 (시뮬레이터) — 합성 톤 호스트에 접속한 화면. 지연 표시는 시뮬레이터 환경 값이며 실기기 측정이 아님"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "rustai",
+    "titleKo": "rustai",
+    "subtitle": "Local, Zero-Cost Web Research Pipeline for Local LLMs",
+    "subtitleKo": "로컬 LLM을 위한 무료 로컬 웹 리서치 파이프라인",
+    "category": "Open Source",
+    "year": "2026",
+    "status": "Released",
+    "statusKo": "배포 중",
+    "featured": true,
+    "type": "application",
+    "description": "An open-source Rust library with Python bindings that searches the open web, strips pages down to the text that matters, and compresses it into a token budget a small local model can actually use — with no API key and no per-call billing. Published on PyPI (rustai) and crates.io (rustai-core).",
+    "descriptionKo": "웹을 검색하고, 페이지에서 필요한 본문만 추출해, 작은 로컬 모델이 실제로 쓸 수 있는 토큰 예산으로 압축해 주는 Rust 기반 오픈소스 라이브러리(Python 바인딩 제공). API 키도, 호출당 과금도 없습니다. PyPI(rustai)와 crates.io(rustai-core)에 배포.",
+    "detail": "One call — rustai.research() — routes a query across 13 search provider kinds, fetches pages concurrently with TLS-fingerprint-aware HTTP while honouring robots.txt and Crawl-delay, denoises the DOM with SIMD-accelerated scanning, and ranks content units with BM25 (optionally blended with the caller's own embeddings) until the rendered result fits the requested token budget exactly. Also provides chunking for vector stores. On a benchmark question the answer arrived in 1,884 tokens versus 18,968 through trafilatura; it processes 200 documents in 0.11s vs 0.78s for a Python crawler stack. Extraction F1 on 20 real pages is 72.6% (trafilatura 75.1%) — every number is reproducible from the repo's benchmarks and Colab notebooks. Built with Tokio, Rayon and PyO3 (abi3 wheels for Linux/macOS/Windows), v0.3.0.",
+    "detailKo": "rustai.research() 한 번의 호출로 13종 검색 제공자에 쿼리를 라우팅하고, TLS 핑거프린트를 고려한 HTTP로 페이지를 동시에 가져오며(robots.txt·Crawl-delay 준수), SIMD 가속 스캔으로 DOM 노이즈를 제거한 뒤, BM25(선택적으로 사용자 임베딩과 혼합)로 콘텐츠 단위를 순위화해 요청한 토큰 예산에 정확히 맞춥니다. 벡터 스토어용 청킹도 제공합니다. 벤치마크 질문 기준 trafilatura 경유 18,968 토큰 대비 1,884 토큰으로 답을 전달하고, 문서 200개를 Python 크롤러 스택 0.78초 대비 0.11초에 처리합니다. 실제 페이지 20개 추출 F1은 72.6%(trafilatura 75.1%)이며, 모든 수치는 저장소의 벤치마크와 Colab 노트북으로 재현 가능합니다. Tokio·Rayon·PyO3(Linux/macOS/Windows abi3 휠) 기반, v0.3.0.",
+    "tags": [
+      "Rust",
+      "Python",
+      "PyO3",
+      "RAG",
+      "LLM",
+      "BM25",
+      "SIMD",
+      "Web Scraping"
+    ],
+    "github": "https://github.com/imhyensuk/rustai",
+    "demo": null,
+    "paper": null,
+    "screenshots": [],
+    "registries": [
+      {
+        "label": "PyPI",
+        "href": "https://pypi.org/project/rustai/",
+        "install": "pip install rustai"
+      },
+      {
+        "label": "crates.io",
+        "href": "https://crates.io/crates/rustai-core",
+        "install": "cargo add rustai-core"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "secreai",
+    "titleKo": "secreai",
+    "subtitle": "Multi-Agent AI Meeting Platform",
+    "subtitleKo": "멀티 에이전트 AI 회의 플랫폼",
+    "category": "Web",
+    "year": "2026",
+    "status": "Open Source",
+    "statusKo": "오픈 소스",
+    "featured": true,
+    "type": "web",
+    "description": "A multi-agent AI platform where up to 48 expert personas — from data analyst and lawyer to doctor and historian — join a live team meeting and answer a question together, each from their own domain perspective.",
+    "descriptionKo": "데이터 분석가·변호사·의사·역사학자 등 최대 48개의 전문가 페르소나가 실시간 팀 회의에 참여해, 각자의 전문 관점에서 하나의 질문에 함께 답하는 멀티 에이전트 AI 플랫폼입니다.",
+    "detail": "A FastAPI backend runs each selected agent as an independent, parallel LLM call (asyncio.gather) with isolated memory and its own system prompt, using Google Gemini with Groq (Llama 3.1) as a fallback provider and automatic model discovery. Agents can call tools — web search (SerpAPI, Tavily, deep search), news, RSS, stock data (yfinance), weather, currency — and answer over user-uploaded documents via RAG with Gemini embeddings. Supabase handles authentication and MongoDB stores sessions, files and analytics. A tier-based RBAC system (Free / Pro / Ultra / Student / All-rounder) gates which agents and tools each user may access, re-validated server-side on every request. The React frontend includes the meeting chat, a Notion-style editor, report generation, document storage, pricing and a tools & permissions page.",
+    "detailKo": "FastAPI 백엔드가 선택된 에이전트마다 독립된 메모리와 시스템 프롬프트를 가진 LLM 호출을 병렬(asyncio.gather)로 실행하며, Google Gemini를 기본으로 Groq(Llama 3.1)를 폴백 제공자로 사용하고 모델을 자동 탐색합니다. 에이전트는 웹 검색(SerpAPI·Tavily·딥서치), 뉴스, RSS, 주가(yfinance), 날씨, 환율 도구를 호출할 수 있고, Gemini 임베딩 기반 RAG로 사용자가 올린 문서를 근거로 답변합니다. 인증은 Supabase, 세션·파일·분석 데이터는 MongoDB에 저장합니다. 등급 기반 RBAC(Free / Pro / Ultra / Student / All-rounder)로 사용자별 에이전트와 도구 접근을 제한하고, 모든 요청마다 서버에서 재검증합니다. React 프론트엔드에는 회의 채팅, 노션 스타일 에디터, 리포트 생성, 문서 저장소, 요금제, 도구·권한 관리 페이지가 있습니다.",
+    "tags": [
+      "React",
+      "FastAPI",
+      "Python",
+      "Multi-Agent",
+      "Gemini",
+      "Groq",
+      "RAG",
+      "MongoDB",
+      "Supabase"
+    ],
+    "github": "https://github.com/imhyensuk/secreai",
+    "demo": null,
+    "paper": null,
+    "screenshots": [
+      {
+        "src": "secreai-hero.jpg",
+        "caption": "Landing page",
+        "captionKo": "랜딩 페이지"
+      },
+      {
+        "src": "secreai-debate.jpg",
+        "caption": "Feature overview",
+        "captionKo": "기능 소개"
+      },
+      {
+        "src": "secreai-roles.jpg",
+        "caption": "The expert agent roster",
+        "captionKo": "전문가 에이전트 목록"
+      },
+      {
+        "src": "secreai-pricing.jpg",
+        "caption": "Tier-based plans (RBAC)",
+        "captionKo": "등급별 요금제 (RBAC)"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "KeyTrack",
+    "titleKo": "KeyTrack",
+    "subtitle": "Mechanical Keyboard Sounds for the macOS Menu Bar",
+    "subtitleKo": "macOS 메뉴바 기계식 키보드 타건음 앱",
+    "category": "Application",
+    "year": "2026",
+    "status": "In Progress",
+    "statusKo": "진행 중",
+    "featured": true,
+    "type": "application",
+    "description": "A macOS menu-bar app (macOS 13+) that plays a mechanical keyboard sound on every keystroke. Written only in Rust with no webview, so it stays light.",
+    "descriptionKo": "타이핑할 때마다 기계식 키보드 소리를 내 주는 macOS 메뉴바 앱(macOS 13 이상). 웹뷰 없이 Rust로만 만들어 가볍습니다.",
+    "detail": "Built with tray-icon + tao for the menu bar, a listen-only CGEventTap for key detection, AudioToolbox for decoding and cpal for a low-latency polyphonic mixer. Native AppKit views (via objc2) add a volume slider and hover-to-preview inside the menu. Keys are grouped by size and get a fixed shelving EQ — Space, Enter and the other wide keys sound heavier. Sounds are picked up from files named sound<N>.mp3, per-app sounds and headphone/speaker conditions are supported, and output pauses after five minutes of inactivity. The README reports an app size of about 1 MB, a memory footprint of about 11 MB and 0% idle CPU. Key events are used only to tell press from release and which app is active; typed content is never stored or sent.",
+    "detailKo": "메뉴바는 tray-icon + tao, 키 감지는 listen-only CGEventTap, 디코딩은 AudioToolbox, 재생은 cpal 기반 저지연 폴리포닉 믹서로 구성했습니다. objc2로 네이티브 AppKit 뷰를 붙여 메뉴 안에 볼륨 슬라이더와 마우스 올림 미리 듣기를 넣었습니다. 키를 크기별로 나눠 고정 셸빙 EQ를 적용해 스페이스·엔터 같은 넓은 키가 더 묵직하게 들립니다. sound<숫자>.mp3 파일을 자동으로 인식하고, 앱별 사운드와 헤드폰/스피커 재생 조건을 지원하며, 5분간 입력이 없으면 오디오 출력을 일시정지합니다. README 기준 앱 크기 약 1MB, 메모리 풋프린트 약 11MB, 대기 중 CPU 0%입니다. 키 입력은 눌림/뗌과 입력 중인 앱 확인에만 쓰고, 입력한 내용은 저장하거나 전송하지 않습니다.",
+    "tags": [
+      "Rust",
+      "macOS",
+      "AppKit",
+      "objc2",
+      "cpal",
+      "Core Audio"
+    ],
+    "github": null,
+    "demo": null,
+    "paper": null,
+    "screenshots": [
+      {
+        "src": "keytrack-menu.png",
+        "caption": "The menu bar menu — status line, sound toggle, volume slider, sound / condition / option submenus (captured before this build was granted Input Monitoring, hence the warning line)",
+        "captionKo": "메뉴바 메뉴 — 상태 줄, 소리 켜기, 볼륨 슬라이더, 사운드·재생 조건·옵션 하위 메뉴 (입력 모니터링 권한을 받기 전 빌드라 경고 줄이 보임)"
+      },
+      {
+        "src": "keytrack-icon.png",
+        "caption": "App icon",
+        "captionKo": "앱 아이콘"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Brewer",
+    "titleKo": "Brewer",
+    "subtitle": "On-Device AI Assistant Bar for macOS",
+    "subtitleKo": "macOS 온디바이스 AI 어시스턴트 바",
+    "category": "Application",
+    "year": "2026",
+    "status": "In Progress",
+    "statusKo": "진행 중",
+    "featured": true,
+    "type": "application",
+    "description": "A translucent bar that floats over every app on a Mac and answers with a language model running on the machine itself — no account, no cloud. Screen questions, speech-to-text, search, files, calendar, memos and a LAN team mode sit behind one bar.",
+    "descriptionKo": "모든 앱 위에 떠 있는 반투명 바에서, 이 Mac 안에서 도는 언어 모델이 답합니다. 계정도 클라우드도 없습니다. 화면 질문, 받아쓰기, 검색, 파일, 캘린더, 메모, 같은 네트워크 팀 모드가 바 하나에 들어 있습니다.",
+    "detail": "The server is FastAPI + a SwiftUI overlay window; the model runs on MLX (Qwen3-4B by default, 11 curated models the app verified, picked to fit the Mac at first launch) with faster-whisper for speech and a Qwen3-VL vision model for screen questions. Memory is the constraint on an 8GB Mac, so the base model stays resident while speech and vision load on use and unload after 180s idle, and memopro holds the whole process under a budget. Web search runs through rustai. Eleven Swift command-line tools cover OCR, translation, clipboard, QR and window control. Team mode links Macs on the same Wi-Fi over HTTPS on port 8765 with pinned certificates, a six-digit join code and host approval — no server in between. Packaged as a signed-less 1GB .app / 380MB dmg with Python, packages and Swift tools inside.",
+    "detailKo": "서버는 FastAPI, 화면은 SwiftUI 오버레이 창입니다. 모델은 MLX에서 돌고(기본 Qwen3-4B, 앱이 검증한 11종 중 첫 실행 때 이 Mac에 맞는 것을 고름), 음성은 faster-whisper, 화면 질문은 Qwen3-VL을 씁니다. 8GB Mac에서는 메모리가 제약이라 기본 모델만 상주시키고 음성·비전은 쓸 때 올렸다가 180초 쉬면 내리며, memopro가 프로세스 전체를 상한 안에 둡니다. 웹 검색은 rustai를 거칩니다. OCR·번역·클립보드·QR·창 제어는 Swift 명령줄 도구 11개가 맡습니다. 팀 모드는 같은 와이파이의 Mac을 8765 포트 HTTPS로 잇고, 인증서 지문 고정·6자리 참여 코드·호스트 승인으로만 등록합니다. 중간 서버가 없습니다. 배포는 파이썬·패키지·Swift 도구를 모두 담은 약 1GB .app / 380MB dmg입니다.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Swift",
+      "SwiftUI",
+      "MLX",
+      "Local LLM",
+      "macOS"
+    ],
+    "github": null,
+    "demo": null,
+    "paper": null,
+    "screenshots": [
+      {
+        "src": "brewer-ask.jpg",
+        "caption": "The bar and the ask sheet — suggestions for screen questions, meeting transcripts, PDF summaries and translation",
+        "captionKo": "바와 질문 시트 — 화면 설명, 회의 녹음 정리, PDF 요약, 번역 제안"
+      },
+      {
+        "src": "brewer-cal.jpg",
+        "caption": "Calendar sheet",
+        "captionKo": "캘린더 시트"
+      },
+      {
+        "src": "brewer-settings.jpg",
+        "caption": "Settings — the profile the local model is told about",
+        "captionKo": "설정 — 로컬 모델에게 알려 줄 내 정보"
+      },
+      {
+        "src": "brewer-bar.jpg",
+        "caption": "The bar alone: features on top, live CPU, memory, battery, disk, temperature and network below",
+        "captionKo": "바 단독 — 위는 기능, 아래는 CPU·메모리·배터리·디스크·온도·네트워크 실시간 표시"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "memopro",
+    "titleKo": "memopro",
+    "subtitle": "Run Jobs Larger Than Memory, Under a Budget You Set",
+    "subtitleKo": "메모리보다 큰 작업을 정한 상한 안에서",
+    "category": "Open Source",
+    "year": "2026",
+    "status": "Released",
+    "statusKo": "배포 중",
+    "featured": true,
+    "type": "application",
+    "description": "A Python and Rust library that runs models and data larger than memory inside a ceiling you set, without changing the result. Quantisation changes the output and OS swap cannot be bounded; memopro spends time instead, and only by lossless means.",
+    "descriptionKo": "메모리보다 큰 모델·데이터 작업을 사용자가 정한 상한 안에서, 결과를 바꾸지 않고 실행하는 Python·Rust 라이브러리. 양자화는 출력이 달라지고 OS 스왑은 상한을 걸 수 없어서, memopro는 대신 시간을 쓰되 무손실 방법만 씁니다.",
+    "detail": "Data not in use is evicted and restored by whichever route is cheapest and lossless: weights are re-read from the source file and hash-checked, run-time data is compressed in memory with nothing written to disk, and recomputable results are recomputed. The ceiling covers the whole process — Python, PyTorch and the tokenizer included — and a budget that cannot be met is refused before the run starts, naming one that can. Measured: a 15.2GB Qwen2.5-7B finishes 16-bit LoRA training on an 8GB MacBook Air M1 under a 4GiB ceiling at 16.3 tok/s with bit-identical loss, where mlx-tune runs out of memory at 3B; a 29.5GB Qwen2.5-14B generates on a 15GB T4 at 55.9 s/token against 71.3 for device_map=\"auto\", peaking at 5.88GiB of the 6GiB asked for; NumPy image processing at half the memory it needs writes 0 bytes to SSD in 14.8s where OS swap writes 2,300MiB in 62.2s.",
+    "detailKo": "쓰지 않는 데이터를 비웠다가 무손실 중 가장 싼 방법으로 되돌립니다. 가중치는 원본 파일에서 다시 읽고 해시로 확인하고, 실행 중 만들어진 데이터는 디스크에 쓰지 않고 메모리 안에서 압축하며, 다시 계산할 수 있는 값은 다시 계산합니다. 상한은 Python·PyTorch·토크나이저를 포함한 프로세스 전체에 걸리고, 지킬 수 없는 상한은 실행 전에 거절하면서 가능한 값을 알려 줍니다. 실측: 8GB MacBook Air M1에서 15.2GB짜리 Qwen2.5-7B가 상한 4GiB로 16비트 LoRA 학습을 완주(16.3토큰/초, 손실은 비트 단위로 동일)했고 같은 기기에서 mlx-tune은 3B부터 메모리 부족이었습니다. 15GB T4에서 29.5GB짜리 Qwen2.5-14B 생성은 토큰당 55.9초로 device_map=\"auto\"의 71.3초보다 빨랐고 지정한 6GiB 중 최대 5.88GiB를 썼습니다. 필요 메모리의 절반에서 돌린 NumPy 영상 처리는 SSD 쓰기 0바이트·14.8초로, OS 스왑의 2,300MiB·62.2초와 대비됩니다.",
+    "tags": [
+      "Rust",
+      "Python",
+      "PyTorch",
+      "MLX",
+      "Memory",
+      "Systems"
+    ],
+    "github": "https://github.com/imhyensuk/memopro",
+    "demo": null,
+    "paper": null,
+    "registries": [
+      {
+        "label": "PyPI",
+        "href": "https://pypi.org/project/memopro/",
+        "install": "pip install memopro"
+      },
+      {
+        "label": "crates.io",
+        "href": "https://crates.io/crates/memopro",
+        "install": "cargo add memopro"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "memopro-doctor.png",
+        "caption": "`memopro doctor` on the 8GB M1 it was built on: host memory, devices and the ceiling it will enforce",
+        "captionKo": "개발에 쓴 8GB M1에서 실행한 `memopro doctor` — 호스트 메모리, 장치, 적용될 상한"
+      },
+      {
+        "src": "memopro-fit-8gb.svg",
+        "caption": "16-bit LoRA on an 8GB M1: mlx-tune runs out of memory at 3B, memopro trains up to 7B (15GB of weights)",
+        "captionKo": "8GB M1의 16비트 LoRA — mlx-tune은 3B부터 메모리 부족, memopro는 7B(가중치 15GB)까지 학습"
+      },
+      {
+        "src": "memopro-14b-t4.svg",
+        "caption": "Qwen2.5-14B on a 15GB T4: plain load is out of memory, device_map=\"auto\" takes 71.3 s/token at 7.05GiB, memopro 55.9 s/token at 5.88GiB",
+        "captionKo": "15GB T4의 Qwen2.5-14B — 그냥 올리면 메모리 부족, device_map=\"auto\"는 토큰당 71.3초·7.05GiB, memopro는 55.9초·5.88GiB"
+      },
+      {
+        "src": "memopro-half-memory.svg",
+        "caption": "NumPy image processing at half the memory it needs: OS swap 2,300MiB to SSD in 62.2s, memopro 0 bytes in 14.8s",
+        "captionKo": "필요 메모리의 절반에서 돌린 NumPy 영상 처리 — OS 스왑은 SSD에 2,300MiB·62.2초, memopro는 0바이트·14.8초"
+      }
+    ]
+  }
+]

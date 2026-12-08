@@ -1,0 +1,40 @@
+.ce {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono); letter-spacing: 0.08em;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.ce-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* nav */
+.ce--nav {
+  height: 38px; padding: 0 16px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  background: var(--white); color: var(--black);
+}
+.ce--nav:hover { background: var(--accent); }
+.ce--nav.is-copied { background: var(--accent); }
+
+/* block */
+.ce--block {
+  width: 100%; justify-content: space-between; flex-wrap: wrap;
+  padding: 18px 20px;
+  border: 1px solid var(--line-dark);
+  text-align: left;
+}
+.ce--block .ce-addr {
+  font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+.ce--block .ce-label {
+  font-size: 11px; text-transform: uppercase; color: var(--accent);
+  padding: 6px 10px; border: 1px solid var(--accent-line);
+}
+.ce--block:hover { border-color: var(--accent); }
+.ce--block.is-copied .ce-label { background: var(--accent); color: var(--black); }
+
+/* inline */
+.ce--inline { font-size: 12px; gap: 10px; }
+.ce--inline .ce-addr { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; border-bottom: 1px solid var(--line-dark); }
+.ce--inline .ce-label { font-size: 11px; text-transform: uppercase; color: var(--accent); }
+.ce--inline:hover .ce-addr { border-color: var(--accent); }

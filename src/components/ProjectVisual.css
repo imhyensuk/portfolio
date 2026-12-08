@@ -1,0 +1,28 @@
+.pv { width: 100%; height: auto; overflow: visible; color: var(--white); }
+.pv-label {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em;
+  fill: currentColor; opacity: 0.55;
+}
+
+.pv-rail { stroke: currentColor; stroke-opacity: 0.2; stroke-width: 1; }
+.pv-rail--live {
+  stroke: var(--accent); stroke-opacity: 1; stroke-width: 1.5;
+  stroke-dasharray: 18 400;
+  animation: pvRail 3.15s linear infinite;
+}
+@keyframes pvRail { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -260; } }
+
+.pv-node-sq { fill: var(--black); stroke: currentColor; stroke-width: 1; }
+.pv-node-sq.is-out { fill: var(--accent); stroke: var(--accent); }
+.pv-step { animation: pvStep 3.15s linear infinite; }
+@keyframes pvStep {
+  0%, 12%  { opacity: 1; }
+  30%, 100% { opacity: 0.55; }
+}
+.pv-step-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; fill: currentColor; }
+.pv-step-t { font-family: var(--font-sans); font-weight: 800; font-size: 13px; fill: currentColor; }
+.pv-step-d { font-family: var(--font-mono); font-size: 9px; fill: currentColor; opacity: 0.6; }
+.pv-sep { stroke: currentColor; stroke-opacity: 0.1; }
+
+.pv-bar-bg { fill: currentColor; fill-opacity: 0.12; }
+.pv-bar { fill: var(--accent); }

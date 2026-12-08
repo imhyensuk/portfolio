@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "pms-latency-research-notes",
+    "type": "research",
+    "status": "published",
+    "date": "2026-09-02",
+    "project": "01",
+    "title": "PMS — Wireless In-Ear Monitoring: What Is Measured and What Is Not",
+    "titleKo": "PMS — 무선 개인 모니터링: 측정된 것과 아직 측정되지 않은 것",
+    "summary": "An inventory of the measurements behind PMS, the computed latency budget, where the work sits among AoIP, NMP and RF IEM systems, and the paper topics that follow.",
+    "summaryKo": "PMS의 측정 근거, 계산된 지연 예산, AoIP·NMP·RF IEM 사이에서 이 작업이 놓이는 자리, 그리고 논문으로 이어질 수 있는 주제를 정리한 연구 노트.",
+    "tags": [
+      "Real-time Audio",
+      "Wi-Fi",
+      "Latency",
+      "Methodology"
+    ],
+    "file": "pms-latency-research-notes.md",
+    "fileEn": "pms-latency-research-notes.en.md"
+  },
+  {
+    "slug": "rustai-benchmark-summary",
+    "type": "benchmark",
+    "status": "published",
+    "date": "2026-09-07",
+    "project": "02",
+    "title": "rustai — Extraction, Speed and Token Benchmarks",
+    "titleKo": "rustai — 추출 품질·속도·토큰 벤치마크 요약",
+    "summary": "How rustai compares with trafilatura and resiliparse on extraction F1, throughput and the tokens needed to answer a question — including where it loses.",
+    "summaryKo": "추출 F1, 처리 속도, 답변에 필요한 토큰 수에서 rustai를 trafilatura·resiliparse와 비교한 결과 — 지는 항목까지 함께 정리했습니다.",
+    "tags": [
+      "RAG",
+      "LLM",
+      "Benchmark",
+      "Rust"
+    ],
+    "file": "rustai-benchmark-summary.md",
+    "fileEn": "rustai-benchmark-summary.en.md"
+  },
+  {
+    "slug": "keytrack-key-size-eq",
+    "type": "note",
+    "status": "published",
+    "date": "2026-09-16",
+    "project": "04",
+    "title": "KeyTrack — Designing a Per-Key-Size EQ",
+    "titleKo": "KeyTrack — 키 크기별 EQ 설계 노트",
+    "summary": "Why one sound file is shaped differently for regular keys, wide keys, the space bar and key release — and the shelving values used.",
+    "summaryKo": "같은 소리 파일을 일반 키·넓은 키·스페이스바·키를 뗄 때 다르게 들리도록 만든 셸빙 EQ 값과 그 이유.",
+    "tags": [
+      "Audio DSP",
+      "EQ",
+      "macOS"
+    ],
+    "file": "keytrack-key-size-eq.md",
+    "fileEn": "keytrack-key-size-eq.en.md"
+  }
+]

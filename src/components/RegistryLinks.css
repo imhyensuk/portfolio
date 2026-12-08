@@ -1,0 +1,18 @@
+.rg { display: flex; flex-wrap: wrap; gap: 6px; }
+.rg-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 32px; padding: 0 12px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  border: 1px solid var(--accent-line);
+  color: inherit;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+  white-space: nowrap;
+}
+.rg-mark { width: 14px; height: 14px; color: var(--accent); flex: none; transition: color 0.3s; }
+.rg-install { font-family: inherit; font-weight: 400; opacity: 0.6; }
+.rg-arrow { display: inline-block; transition: transform 0.35s var(--ease-expo); }
+.rg-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--black); }
+.rg-btn:hover .rg-mark { color: var(--black); }
+.rg-btn:hover .rg-arrow { transform: translate(3px, -3px); }
+
+.rg--lg .rg-btn { height: 48px; padding: 0 18px; font-size: 12px; }

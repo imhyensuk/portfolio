@@ -1,0 +1,33 @@
+.gh {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.gh-mark { width: 14px; height: 14px; flex: none; }
+.gh-arrow { display: inline-block; transition: transform 0.35s var(--ease-expo); }
+.gh:hover .gh-arrow { transform: translate(3px, -3px); }
+
+/* chip */
+.gh--chip {
+  height: 32px; padding: 0 12px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  max-width: 100%;
+}
+.gh--chip .gh-path { overflow: hidden; text-overflow: ellipsis; }
+a.gh--chip:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.sec--light a.gh--chip:hover, .sec--white a.gh--chip:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+/* btn */
+.gh--btn {
+  height: 48px; padding: 0 22px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--white); color: var(--black);
+}
+a.gh--btn:hover { background: var(--gray-300); }
+
+/* private */
+.gh--private { opacity: 0.55; border-style: dashed; cursor: default; }
+.gh--btn.gh--private { background: none; color: inherit; border: 1px dashed var(--line-dark); }
